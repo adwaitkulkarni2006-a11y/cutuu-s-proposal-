@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Riya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(to right,#ff758c,#ff7eb3);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    width:90%;
+    max-width:520px;
+    background:rgba(255,255,255,0.15);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+    animation:fade 1.5s;
+}
+
+.slide{
+    display:none;
+}
+
+.slide.active{
+    display:block;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:3rem;
+}
+
+p{
+    font-size:1.05rem;
+    margin:18px 0;
+    line-height:1.6;
+}
+
+button{
+    background:white;
+    color:#ff4b7d;
+    border:none;
+    padding:12px 25px;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:1rem;
+    margin:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff4b7d;
+    color:white;
+}
+
+.heart{
+    position:absolute;
+    color:pink;
+    font-size:20px;
+    animation:float 5s linear infinite;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Slide 1 -->
+<div class="slide active">
+<h1>Hi Riya ❤️</h1>
+
+<p>
+Yeh website sirf tumhare liye hai 💖<br>
+Adwait ne bahut pyaar se banayi hai 😘
+</p>
+
+<button onclick="next()">Next ➡️</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+<h1>Our Story 💫</h1>
+
+<p>
+Jab se hum mile hai,<br>
+meri life aur bhi colorful ho gayi hai 🌈<br>
+Tum meri sabse khoobsurat kahani ho ❤️
+</p>
+
+<button onclick="next()">Next ➡️</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+<h1>From My Heart 💌</h1>
+
+<p>
+Hii baby ❤️<br><br>
+
+Tum mere liye bahut special ho aur hamesha rahogi 🥺💖<br><br>
+
+I know hum kaafi fight karte hai 😅,<br>
+par honestly, woh meri love language hai tumhe thoda sa ragebait karna 🤭❤️<br><br>
+
+Tumhare saath main itna comfortable hoon kyunki mujhe pata hai<br>
+tum kabhi mujhe judge nahi karogi 🫶<br><br>
+
+Aur yeh sirf mujhe hi nahi, sabko dikhta hai<br>
+kitni beautiful transparency hai humare beech 💫💕<br><br>
+
+I love you sooooo much Riya 😘❤️
+</p>
+
+<button onclick="next()">Next ➡️</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+<h1>Why You? 💕</h1>
+
+<p>
+Tumhari smile 😍<br>
+Tumhara care 🤗<br>
+Tumhara pyaar ❤️<br><br>
+Sab kuch mere liye perfect hai 💖
+</p>
+
+<button onclick="next()">Next ➡️</button>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+<h1>My Question 💍</h1>
+
+<p>
+Riya 🥺❤️<br><br>
+Kya tum meri zindagi ka sabse important hissa banogi?<br>
+Kya tum Adwait ki life partner banogi? 💖
+</p>
+
+<button onclick="yes()">Yes 💖</button>
+<button onclick="no()">No 🙈</button>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide">
+<h1>Forever ❤️😍</h1>
+
+<p>
+Tumne mujhe duniya ka sabse khush ladka bana diya 💕<br>
+Main tumse hamesha pyaar karunga Riya 😘<br><br>
+
+— Tumhara Adwait 💖
+</p>
+</div>
+
+</div>
+
+<script>
+
+let current = 0;
+let slides = document.querySelectorAll(".slide");
+
+function next(){
+slides[current].classList.remove("active");
+current++;
+slides[current].classList.add("active");
+}
+
+function yes(){
+slides[current].classList.remove("active");
+current++;
+slides[current].classList.add("active");
+hearts();
+}
+
+function no(){
+alert("Ek baar aur soch lo na 😅❤️");
+}
+
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(h);
+
+setTimeout(()=>{h.remove();},5000);
+},300);
+}
+
+</script>
+
+</body>
+</html>
